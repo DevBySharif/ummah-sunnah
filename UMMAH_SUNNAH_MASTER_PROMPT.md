@@ -1,0 +1,1 @@
+Ummah Sunnah master prompt: production-grade Islamic attar and lifestyle e-commerce website with React, Vite, Tailwind, Express, Firebase Auth, MongoDB Atlas, SSLCommerz, and premium Islamic branding.
