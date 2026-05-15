@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AdminSidebar from '../../components/admin/AdminSidebar';
+import ImageUpload from '../../components/common/ImageUpload';
 import blogService from '../../services/blogService';
 
 const defaultForm = {
@@ -138,12 +139,12 @@ export default function Blog() {
                     className="rounded-3xl border border-zinc-200 px-4 py-3 outline-none"
                   />
                 </div>
-                <input
-                  value={form.coverImage}
-                  onChange={(e) => handleChange('coverImage', e.target.value)}
-                  placeholder="Cover image URL"
-                  className="w-full rounded-3xl border border-zinc-200 px-4 py-3 outline-none"
-                />
+                <ImageUpload value={form.coverImage} onChange={(value) => handleChange('coverImage', value)} />
+                {form.coverImage && (
+                  <div className="overflow-hidden rounded-3xl border border-zinc-200">
+                    <img src={form.coverImage} alt="Cover preview" className="h-40 w-full object-cover" />
+                  </div>
+                )}
                 <div className="grid gap-4 lg:grid-cols-2">
                   <input
                     value={form.author}

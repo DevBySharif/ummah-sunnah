@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import orderService from '../../services/orderService';
 
 export default function Orders() {
+  const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -24,6 +26,23 @@ export default function Orders() {
   return (
     <main className="px-6 py-16 sm:px-12">
       <div className="mx-auto max-w-7xl">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-2 text-sm text-zinc-500">
+            <div className="flex items-center gap-2">
+              <Link to="/" className="hover:text-primary">Home</Link>
+              <span>/</span>
+              <span>Your Orders</span>
+            </div>
+            <p className="text-xs">Track order history and recent purchases.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="rounded-full border border-secondary px-4 py-2 text-sm text-secondary hover:bg-secondary/10"
+          >
+            Back
+          </button>
+        </div>
         <div className="rounded-3xl border border-black/10 bg-white p-8 shadow-sm">
           <h1 className="text-4xl font-display font-semibold text-primary">Your Orders</h1>
           <p className="mt-2 text-zinc-600">Review purchases made with your account.</p>

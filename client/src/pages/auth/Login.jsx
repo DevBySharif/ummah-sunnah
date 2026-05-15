@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../../config/firebase';
 import authService from '../../services/authService';
 import { useAuthStore } from '../../store/authStore';
 
@@ -21,15 +19,12 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const credential = await signInWithEmailAndPassword(auth, email, password);
-      const idToken = await credential.user.getIdToken();
-      const response = await authService.login(idToken);
-
+      const response = await authService.login({ email, password });
       setUser(response.user);
       setToken(response.token);
-      navigate('/profile');
+      navigate('/');
     } catch (err) {
-      setError(err.message || 'Unable to sign in.');
+      setError(err?.response?.data?.message || err.message || 'Unable to sign in.');
     } finally {
       setLoading(false);
     }

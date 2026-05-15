@@ -1,10 +1,11 @@
 import { useCartStore } from '../../store/cartStore';
+import { useUIStore } from '../../store/uiStore';
 import Button from '../common/Button';
 
 export default function CartDrawer() {
   const items = useCartStore((state) => state.items);
-  const cartOpen = useCartStore((state) => state.open);
-  const closeCart = useCartStore((state) => state.closeCart);
+  const cartOpen = useUIStore((state) => state.cartOpen);
+  const closeCart = useUIStore((state) => state.closeCart);
   const removeItem = useCartStore((state) => state.removeItem);
 
   return (

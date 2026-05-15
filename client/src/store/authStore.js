@@ -1,11 +1,22 @@
-import create from 'zustand';
+import { create } from 'zustand';
 
-const initialUser = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('ummah_sunnah_user')) : null;
-const initialToken = typeof window !== 'undefined' ? localStorage.getItem('ummah_sunnah_token') : null;
+const getInitialUser = () => {
+  if (typeof window === 'undefined') return null;
+  try {
+    return JSON.parse(localStorage.getItem('ummah_sunnah_user'));
+  } catch {
+    return null;
+  }
+};
+
+const getInitialToken = () => {
+  if (typeof window === 'undefined') return null;
+  return localStorage.getItem('ummah_sunnah_token');
+};
 
 export const useAuthStore = create((set) => ({
-  user: initialUser,
-  token: initialToken,
+  user: getInitialUser(),
+  token: getInitialToken(),
   setUser: (user) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('ummah_sunnah_user', JSON.stringify(user));

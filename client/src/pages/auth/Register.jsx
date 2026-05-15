@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { auth } from '../../config/firebase';
 import authService from '../../services/authService';
 import { useAuthStore } from '../../store/authStore';
 
@@ -22,18 +20,12 @@ export default function Register() {
     setLoading(true);
 
     try {
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      if (name) {
-        await updateProfile(credential.user, { displayName: name });
-      }
-      const idToken = await credential.user.getIdToken();
-      const response = await authService.login(idToken);
-
+      const response = await authService.register({ name, email, password });
       setUser(response.user);
       setToken(response.token);
       navigate('/profile');
     } catch (err) {
-      setError(err.message || 'Unable to create account.');
+      setError(err?.response?.data?.message || err.message || 'Unable to create account.');
     } finally {
       setLoading(false);
     }

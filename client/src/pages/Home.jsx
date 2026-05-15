@@ -12,23 +12,30 @@ export default function Home() {
   const { products, loading } = useProducts();
   const addItem = useCartStore((state) => state.addItem);
 
+  const featuredProducts = products.slice(0, 6);
+
   return (
-    <main>
+    <main className="bg-luxury-dark">
       <SEOMeta
-        title="Ummah Sunnah | Islamic Marketplace"
-        description="Explore premium Islamic lifestyle products, devotional gifts, and spiritual essentials from Ummah Sunnah."
+        title="Ummah Sunnah | Luxury Islamic Attars & Lifestyle"
+        description="Discover premium Islamic attars, fragrances, and luxury lifestyle products at Ummah Sunnah. Experience Islamic luxury with authentic, curated collections."
       />
       <HeroSection />
       <WhyUs />
       <CategoryGrid />
-      <section className="px-6 py-16 sm:px-12">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-8 text-3xl font-display font-semibold text-primary">Discover our best sellers</h2>
-          {loading ? <p>Loading products...</p> : <FeaturedProducts products={products.slice(0, 6)} onAddToCart={addItem} />}
-        </div>
-      </section>
+      {loading ? (
+        <section className="px-6 py-20 sm:px-12 bg-luxury-dark border-t border-luxury-gold/10">
+          <div className="mx-auto max-w-7xl text-center">
+            <p className="text-luxury-cream/60">Loading premium attars...</p>
+          </div>
+        </section>
+      ) : (
+        <FeaturedProducts products={featuredProducts} onAddToCart={addItem} />
+      )}
       <Testimonials />
-      <NewsletterBanner />
+      <section className="px-6 py-16 sm:px-12 bg-luxury-dark border-t border-luxury-gold/10">
+        <NewsletterBanner />
+      </section>
     </main>
   );
 }

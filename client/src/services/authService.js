@@ -1,12 +1,8 @@
 import api from './api';
 
 const authService = {
-  login: async (idToken) => {
-    const response = await api.post('/auth/login', null, {
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
+  login: async (credentials) => {
+    const response = await api.post('/auth/login', credentials);
     return response.data;
   },
   register: async (data) => {

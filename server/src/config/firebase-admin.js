@@ -15,6 +15,5 @@ export function initializeFirebaseAdmin() {
       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
       privateKey,
     }),
-    storageBucket: process.env.STORAGE_BUCKET,
   });
 }
